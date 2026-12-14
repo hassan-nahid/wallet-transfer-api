@@ -9,17 +9,36 @@ Wallet transfer API built with Node.js, Express, and MongoDB (Mongoose) using Mo
    npm install
    ```
 
-2. Create `.env` from `.env.example`:
-   ```bash
-   cp .env.example .env
+2. Create a `.env` file in the root directory (or copy `.env.example`).
+
+   **Option A: MongoDB Atlas** (replica set is enabled by default)
+   ```env
+   PORT=3000
+   MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/wallet_transfer_db?retryWrites=true&w=majority
+   JWT_SECRET=your_jwt_secret
+   JWT_EXPIRES_IN=7d
    ```
 
-3. Start MongoDB as a single-node replica set with Docker (or use your MongoDB Atlas URI in `.env`):
+   **Option B: Local Single-Node Replica Set**
+   ```env
+   PORT=3000
+   MONGODB_URI=mongodb://127.0.0.1:27017/wallet_transfer_db?replicaSet=rs0&directConnection=true
+   JWT_SECRET=your_jwt_secret
+   JWT_EXPIRES_IN=7d
+   ```
+
+   Start the local replica set with Docker:
    ```bash
    docker compose up -d
    ```
 
-4. Start the server:
+   Or with a local `mongod` installation:
+   ```bash
+   mongod --replSet rs0 --port 27017 --dbpath ./mongo-rs0
+   mongosh --eval "rs.initiate({_id:'rs0', members:[{_id:0, host:'127.0.0.1:27017'}]})"
+   ```
+
+3. Start the server:
    ```bash
    npm start
    ```
